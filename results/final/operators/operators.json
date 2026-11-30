@@ -1,0 +1,1059 @@
+{
+  "revision": "05e7aa5eff92880cd01df7636fa8953f8564a342",
+  "prompt": 8192,
+  "output": 128,
+  "window": 1024,
+  "step": 0,
+  "local_layers": 29,
+  "global_layers": 5,
+  "rows": [
+    {
+      "batch": 1,
+      "layer": "global",
+      "context": 8193,
+      "components_us": {
+        "qkv": 18.936867256587124,
+        "attention": 43.946352196796184,
+        "output_projection": 14.019153926115623,
+        "ffn": 110.1185217973569,
+        "other": 72.42400992740193
+      },
+      "attention_softmax_us": 9.345891669005425,
+      "per_layer_us": 259.44490510425777,
+      "lm_head_us": 675.9915138213895,
+      "selected_gemms": [
+        {
+          "name": "decode_qkv_proj_f",
+          "m": 1,
+          "k": 2560,
+          "n": 4096,
+          "time_us": 18.936867256587124,
+          "loop": 1,
+          "tile_dims": [
+            [
+              1,
+              20,
+              4096
+            ],
+            [
+              1,
+              20,
+              4096
+            ],
+            [
+              1,
+              2560,
+              4096
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            6000053.028571429,
+            20984832.0,
+            20984832.0,
+            20976640
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 20967424,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_attention_score_f",
+          "m": 2,
+          "k": 256,
+          "n": 8193,
+          "time_us": 2.0676135505914446,
+          "loop": 1,
+          "tile_dims": [
+            [
+              2,
+              8,
+              8193
+            ],
+            [
+              2,
+              8,
+              8193
+            ],
+            [
+              2,
+              256,
+              8193
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            2394690.0058536585,
+            4228612.0,
+            4228612.0,
+            4195840
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 8373246,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_attention_output_f",
+          "m": 2,
+          "k": 8193,
+          "n": 256,
+          "time_us": 2.082501581356244,
+          "loop": 0,
+          "tile_dims": [
+            [
+              2,
+              256,
+              256
+            ],
+            [
+              2,
+              256,
+              256
+            ],
+            [
+              2,
+              8193,
+              256
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            2398061.214529736,
+            4360192.0,
+            4228612.0,
+            4227588
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 8389120,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_output_projection_f",
+          "m": 1,
+          "k": 2048,
+          "n": 2560,
+          "time_us": 14.019153926115623,
+          "loop": 1,
+          "tile_dims": [
+            [
+              1,
+              32,
+              2560
+            ],
+            [
+              1,
+              32,
+              2560
+            ],
+            [
+              1,
+              2048,
+              2560
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            3001050.0,
+            10494976.0,
+            10494976.0,
+            10489856
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 10483200,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_ffn1_f",
+          "m": 1,
+          "k": 2560,
+          "n": 20480,
+          "time_us": 58.29394025389642,
+          "loop": 1,
+          "tile_dims": [
+            [
+              1,
+              2,
+              20480
+            ],
+            [
+              1,
+              2,
+              20480
+            ],
+            [
+              1,
+              640,
+              20480
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            29965163.42857143,
+            105026560.0,
+            104903680.0,
+            104903680
+          ],
+          "effective_sms": 4,
+          "sm_utilization": 1,
+          "flops": 104837120,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_ffn2_f",
+          "m": 1,
+          "k": 10240,
+          "n": 2560,
+          "time_us": 33.695769630578106,
+          "loop": 0,
+          "tile_dims": [
+            [
+              1,
+              20,
+              2560
+            ],
+            [
+              1,
+              20,
+              2560
+            ],
+            [
+              1,
+              5120,
+              2560
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            14984776.857142858,
+            52459520.0,
+            52454400.0,
+            52449280
+          ],
+          "effective_sms": 2,
+          "sm_utilization": 1,
+          "flops": 52426240,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "linear_softmax_f",
+          "m": 1,
+          "k": 2560,
+          "n": 262208,
+          "time_us": 638.9078270957309,
+          "loop": 1,
+          "tile_dims": [
+            [
+              1,
+              1,
+              32776
+            ],
+            [
+              1,
+              1,
+              32776
+            ],
+            [
+              1,
+              160,
+              65552
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            383509629.71428573,
+            1350936576.0,
+            1343070336.0,
+            1343034496
+          ],
+          "effective_sms": 64,
+          "sm_utilization": 1,
+          "flops": 1342242752,
+          "limiting_resource": "HBM bandwidth"
+        }
+      ]
+    },
+    {
+      "batch": 1,
+      "layer": "local",
+      "context": 1024,
+      "components_us": {
+        "qkv": 18.936867256587124,
+        "attention": 29.9072299308047,
+        "output_projection": 14.019153926115623,
+        "ffn": 110.1185217973569,
+        "other": 72.42400992740195
+      },
+      "attention_softmax_us": 9.130732707074522,
+      "per_layer_us": 245.4057828382663,
+      "lm_head_us": 675.9915138213895,
+      "selected_gemms": [
+        {
+          "name": "decode_qkv_proj_f",
+          "m": 1,
+          "k": 2560,
+          "n": 4096,
+          "time_us": 18.936867256587124,
+          "loop": 1,
+          "tile_dims": [
+            [
+              1,
+              20,
+              4096
+            ],
+            [
+              1,
+              20,
+              4096
+            ],
+            [
+              1,
+              2560,
+              4096
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            6000053.028571429,
+            20984832.0,
+            20984832.0,
+            20976640
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 20967424,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_attention_score_f",
+          "m": 2,
+          "k": 256,
+          "n": 1024,
+          "time_us": 0.3463418551442126,
+          "loop": 1,
+          "tile_dims": [
+            [
+              2,
+              64,
+              1024
+            ],
+            [
+              2,
+              64,
+              1024
+            ],
+            [
+              2,
+              256,
+              1024
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            301344.0,
+            529408.0,
+            529408.0,
+            525312
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 1046528,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_attention_output_f",
+          "m": 2,
+          "k": 1024,
+          "n": 256,
+          "time_us": 0.3477824507883308,
+          "loop": 0,
+          "tile_dims": [
+            [
+              2,
+              256,
+              256
+            ],
+            [
+              2,
+              256,
+              256
+            ],
+            [
+              2,
+              1024,
+              256
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            300616.5714285714,
+            529408.0,
+            529408.0,
+            528384
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 1048064,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_output_projection_f",
+          "m": 1,
+          "k": 2048,
+          "n": 2560,
+          "time_us": 14.019153926115623,
+          "loop": 1,
+          "tile_dims": [
+            [
+              1,
+              32,
+              2560
+            ],
+            [
+              1,
+              32,
+              2560
+            ],
+            [
+              1,
+              2048,
+              2560
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            3001050.0,
+            10494976.0,
+            10494976.0,
+            10489856
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 10483200,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_ffn1_f",
+          "m": 1,
+          "k": 2560,
+          "n": 20480,
+          "time_us": 58.29394025389642,
+          "loop": 1,
+          "tile_dims": [
+            [
+              1,
+              2,
+              20480
+            ],
+            [
+              1,
+              2,
+              20480
+            ],
+            [
+              1,
+              640,
+              20480
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            29965163.42857143,
+            105026560.0,
+            104903680.0,
+            104903680
+          ],
+          "effective_sms": 4,
+          "sm_utilization": 1,
+          "flops": 104837120,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_ffn2_f",
+          "m": 1,
+          "k": 10240,
+          "n": 2560,
+          "time_us": 33.695769630578106,
+          "loop": 0,
+          "tile_dims": [
+            [
+              1,
+              20,
+              2560
+            ],
+            [
+              1,
+              20,
+              2560
+            ],
+            [
+              1,
+              5120,
+              2560
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            14984776.857142858,
+            52459520.0,
+            52454400.0,
+            52449280
+          ],
+          "effective_sms": 2,
+          "sm_utilization": 1,
+          "flops": 52426240,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "linear_softmax_f",
+          "m": 1,
+          "k": 2560,
+          "n": 262208,
+          "time_us": 638.9078270957309,
+          "loop": 1,
+          "tile_dims": [
+            [
+              1,
+              1,
+              32776
+            ],
+            [
+              1,
+              1,
+              32776
+            ],
+            [
+              1,
+              160,
+              65552
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            383509629.71428573,
+            1350936576.0,
+            1343070336.0,
+            1343034496
+          ],
+          "effective_sms": 64,
+          "sm_utilization": 1,
+          "flops": 1342242752,
+          "limiting_resource": "HBM bandwidth"
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "layer": "global",
+      "context": 8193,
+      "components_us": {
+        "qkv": 18.968080162209688,
+        "attention": 262.94893075514653,
+        "output_projection": 14.04412425061367,
+        "ffn": 110.89884443792093,
+        "other": 72.73613898362754
+      },
+      "attention_softmax_us": 12.54248336607596,
+      "per_layer_us": 479.59611858951837,
+      "lm_head_us": 692.0076360189662,
+      "selected_gemms": [
+        {
+          "name": "decode_qkv_proj_f",
+          "m": 14,
+          "k": 2560,
+          "n": 4096,
+          "time_us": 18.968080162209688,
+          "loop": 1,
+          "tile_dims": [
+            [
+              14,
+              5,
+              4096
+            ],
+            [
+              14,
+              5,
+              4096
+            ],
+            [
+              14,
+              2560,
+              4096
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            84000742.4,
+            21157888.0,
+            21157888.0,
+            21043200
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 293543936,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_attention_score_f",
+          "m": 2,
+          "k": 256,
+          "n": 8193,
+          "time_us": 2.0676135505914446,
+          "loop": 1,
+          "tile_dims": [
+            [
+              2,
+              8,
+              8193
+            ],
+            [
+              2,
+              8,
+              8193
+            ],
+            [
+              2,
+              256,
+              8193
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            2394690.0058536585,
+            4228612.0,
+            4228612.0,
+            4195840
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 8373246,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_attention_output_f",
+          "m": 2,
+          "k": 8193,
+          "n": 256,
+          "time_us": 2.082501581356244,
+          "loop": 0,
+          "tile_dims": [
+            [
+              2,
+              256,
+              256
+            ],
+            [
+              2,
+              256,
+              256
+            ],
+            [
+              2,
+              8193,
+              256
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            2398061.214529736,
+            4360192.0,
+            4228612.0,
+            4227588
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 8389120,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_output_projection_f",
+          "m": 14,
+          "k": 2048,
+          "n": 2560,
+          "time_us": 14.04412425061367,
+          "loop": 1,
+          "tile_dims": [
+            [
+              14,
+              16,
+              2560
+            ],
+            [
+              14,
+              16,
+              2560
+            ],
+            [
+              14,
+              2048,
+              2560
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            42014700.0,
+            10614784.0,
+            10614784.0,
+            10543104
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 146764800,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_ffn1_f",
+          "m": 14,
+          "k": 2560,
+          "n": 20480,
+          "time_us": 58.574856404499464,
+          "loop": 1,
+          "tile_dims": [
+            [
+              14,
+              5,
+              5120
+            ],
+            [
+              14,
+              5,
+              5120
+            ],
+            [
+              14,
+              640,
+              20480
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            419512288.0,
+            107438080.0,
+            105717760.0,
+            105502720
+          ],
+          "effective_sms": 4,
+          "sm_utilization": 1,
+          "flops": 1467719680,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_ffn2_f",
+          "m": 14,
+          "k": 10240,
+          "n": 2560,
+          "time_us": 33.82062125306835,
+          "loop": 0,
+          "tile_dims": [
+            [
+              14,
+              20,
+              2560
+            ],
+            [
+              14,
+              20,
+              2560
+            ],
+            [
+              14,
+              5120,
+              2560
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            209786876.0,
+            52858880.0,
+            52787200.0,
+            52715520
+          ],
+          "effective_sms": 2,
+          "sm_utilization": 1,
+          "flops": 733967360,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "linear_softmax_f",
+          "m": 14,
+          "k": 2560,
+          "n": 262208,
+          "time_us": 642.1360218597442,
+          "loop": 1,
+          "tile_dims": [
+            [
+              14,
+              5,
+              4097
+            ],
+            [
+              14,
+              5,
+              4097
+            ],
+            [
+              14,
+              80,
+              131104
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            5369134816.0,
+            1582030848.0,
+            1354434304.0,
+            1349918464
+          ],
+          "effective_sms": 64,
+          "sm_utilization": 1,
+          "flops": 18791398528,
+          "limiting_resource": "HBM bandwidth"
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "layer": "local",
+      "context": 1024,
+      "components_us": {
+        "qkv": 18.968080162209688,
+        "attention": 66.40121903126573,
+        "output_projection": 14.04412425061367,
+        "ffn": 110.89884443792093,
+        "other": 72.73613898362754
+      },
+      "attention_softmax_us": 9.530257899043303,
+      "per_layer_us": 283.04840686563756,
+      "lm_head_us": 692.0076360189662,
+      "selected_gemms": [
+        {
+          "name": "decode_qkv_proj_f",
+          "m": 14,
+          "k": 2560,
+          "n": 4096,
+          "time_us": 18.968080162209688,
+          "loop": 1,
+          "tile_dims": [
+            [
+              14,
+              5,
+              4096
+            ],
+            [
+              14,
+              5,
+              4096
+            ],
+            [
+              14,
+              2560,
+              4096
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            84000742.4,
+            21157888.0,
+            21157888.0,
+            21043200
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 293543936,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_attention_score_f",
+          "m": 2,
+          "k": 256,
+          "n": 1024,
+          "time_us": 0.3463418551442126,
+          "loop": 1,
+          "tile_dims": [
+            [
+              2,
+              64,
+              1024
+            ],
+            [
+              2,
+              64,
+              1024
+            ],
+            [
+              2,
+              256,
+              1024
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            301344.0,
+            529408.0,
+            529408.0,
+            525312
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 1046528,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_attention_output_f",
+          "m": 2,
+          "k": 1024,
+          "n": 256,
+          "time_us": 0.3477824507883308,
+          "loop": 0,
+          "tile_dims": [
+            [
+              2,
+              256,
+              256
+            ],
+            [
+              2,
+              256,
+              256
+            ],
+            [
+              2,
+              1024,
+              256
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            300616.5714285714,
+            529408.0,
+            529408.0,
+            528384
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 1048064,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_output_projection_f",
+          "m": 14,
+          "k": 2048,
+          "n": 2560,
+          "time_us": 14.04412425061367,
+          "loop": 1,
+          "tile_dims": [
+            [
+              14,
+              16,
+              2560
+            ],
+            [
+              14,
+              16,
+              2560
+            ],
+            [
+              14,
+              2048,
+              2560
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            42014700.0,
+            10614784.0,
+            10614784.0,
+            10543104
+          ],
+          "effective_sms": 1,
+          "sm_utilization": 1,
+          "flops": 146764800,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_ffn1_f",
+          "m": 14,
+          "k": 2560,
+          "n": 20480,
+          "time_us": 58.574856404499464,
+          "loop": 1,
+          "tile_dims": [
+            [
+              14,
+              5,
+              5120
+            ],
+            [
+              14,
+              5,
+              5120
+            ],
+            [
+              14,
+              640,
+              20480
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            419512288.0,
+            107438080.0,
+            105717760.0,
+            105502720
+          ],
+          "effective_sms": 4,
+          "sm_utilization": 1,
+          "flops": 1467719680,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "decode_ffn2_f",
+          "m": 14,
+          "k": 10240,
+          "n": 2560,
+          "time_us": 33.82062125306835,
+          "loop": 0,
+          "tile_dims": [
+            [
+              14,
+              20,
+              2560
+            ],
+            [
+              14,
+              20,
+              2560
+            ],
+            [
+              14,
+              5120,
+              2560
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            209786876.0,
+            52858880.0,
+            52787200.0,
+            52715520
+          ],
+          "effective_sms": 2,
+          "sm_utilization": 1,
+          "flops": 733967360,
+          "limiting_resource": "HBM bandwidth"
+        },
+        {
+          "name": "linear_softmax_f",
+          "m": 14,
+          "k": 2560,
+          "n": 262208,
+          "time_us": 642.1360218597442,
+          "loop": 1,
+          "tile_dims": [
+            [
+              14,
+              5,
+              4097
+            ],
+            [
+              14,
+              5,
+              4097
+            ],
+            [
+              14,
+              80,
+              131104
+            ]
+          ],
+          "modeled_bytes_by_level": [
+            5369134816.0,
+            1582030848.0,
+            1354434304.0,
+            1349918464
+          ],
+          "effective_sms": 64,
+          "sm_utilization": 1,
+          "flops": 18791398528,
+          "limiting_resource": "HBM bandwidth"
+        }
+      ]
+    }
+  ]
+}

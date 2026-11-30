@@ -1158,8 +1158,10 @@ class TimeCalculationLLM(TimeCalculation):
         )
         return reduction_time
 
-    def flash_attention_kernel_forward(self, batch_size, hidden_dim, seq_len, num_heads, kv_heads, num_SMs) -> Tuple[Dict[str, float], Dict[str, float], Dict[str, float]]:
+    def flash_attention_kernel_forward(self, batch_size, hidden_dim, seq_len, num_heads, kv_heads, num_SMs, *, window_size: Optional[int] = None) -> Tuple[float, float, float, float, float]:
         """Return time for flash attention kernel."""
+        if window_size is not None and window_size <= 0:
+            raise ValueError("Attention window_size must be positive")
         
         shard_seq = math.ceil(seq_len / max(1, self.cp)) 
         head_dim = getattr(self, "head_dim", None)
@@ -1184,7 +1186,14 @@ class TimeCalculationLLM(TimeCalculation):
                     continue
                 if max_c >= Tc:
                     max_c = Tc - 1
-                active_tiles += max_c + 1
+                min_c = 0
+                if window_size is not None and window_size < shard_seq:
+                    # A tile is active if any causal (query, key) pair lies in
+                    # the band: query - window_size + 1 <= key <= query.
+                    # Count whole boundary tiles, matching the dense model's
+                    # existing treatment of diagonal and partial tiles.
+                    min_c = max(0, (r * Br - window_size + 1) // Bc)
+                active_tiles += max_c - min_c + 1
         else:
             active_tiles = Tc * Tr
 
@@ -2521,7 +2530,9 @@ class TimeCalculationLLM(TimeCalculation):
         #     gemm, "linear_softmax_f", gemm_type=GemmType.LINEAR_SOFTMAX
         # )
         # Linear softmax is modeled as running on a single device within each TP group.
-        gemm_time, _, _, _, _ = self.single_gpu_gemm_forward(gemm, "linear_softmax_f", gemm_type=GemmType.LINEAR_SOFTMAX)
+        # All token rows share the vocabulary weights: flatten batch into M.
+        projection_shape = (effective_m, k, n)
+        gemm_time, _, _, _, _ = self.single_gpu_gemm_forward(projection_shape, "linear_softmax_f", gemm_type=GemmType.LINEAR_SOFTMAX)
 
             
         elements = effective_m * n / (self.tp * self.cp) # each tp-cp group holds a shard of the vocab dimension

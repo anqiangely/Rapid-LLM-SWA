@@ -1,0 +1,21 @@
+Evaluating dense_o128_b14
+Evaluating dense_o256_b14
+Evaluating swa_o128_b17
+Evaluating swa_o256_b17
+  peak=78.115540 GiB, fits=True
+Evaluating dense_o128_b15
+  peak=78.115540 GiB, fits=True
+Evaluating dense_o256_b15
+  peak=79.825500 GiB, fits=True
+Evaluating swa_o128_b18
+  peak=79.825500 GiB, fits=True
+Evaluating swa_o256_b18
+  peak=83.179016 GiB, fits=False
+{"attention": "dense", "prompt_tokens": 8192, "output_tokens": 128, "capacity_gib": 80.0, "max_batch": 14, "peak_at_max_gib": 78.11553955078125, "first_failing_batch": 15, "peak_at_next_gib": 83.17901611328125, "prefill_seconds_at_max": 5.0796799151231, "decode_ms_per_token_at_max": 17.057467537167327}
+  peak=83.179016 GiB, fits=False
+{"attention": "dense", "prompt_tokens": 8192, "output_tokens": 256, "capacity_gib": 80.0, "max_batch": 14, "peak_at_max_gib": 78.11553955078125, "first_failing_batch": 15, "peak_at_next_gib": 83.17901611328125, "prefill_seconds_at_max": 5.0796799151231, "decode_ms_per_token_at_max": 17.11712548398155}
+  peak=84.096008 GiB, fits=False
+{"attention": "swa", "prompt_tokens": 8192, "output_tokens": 256, "capacity_gib": 80.0, "max_batch": 17, "peak_at_max_gib": 79.82550048828125, "first_failing_batch": 18, "peak_at_next_gib": 84.09600830078125, "prefill_seconds_at_max": 4.864006280199892, "decode_ms_per_token_at_max": 11.79432467217423}
+  peak=84.096008 GiB, fits=False
+{"attention": "swa", "prompt_tokens": 8192, "output_tokens": 128, "capacity_gib": 80.0, "max_batch": 17, "peak_at_max_gib": 79.82550048828125, "first_failing_batch": 18, "peak_at_next_gib": 84.09600830078125, "prefill_seconds_at_max": 4.864006280199892, "decode_ms_per_token_at_max": 11.783671467385977}
+Saved E:\26fall\201C-AI on Chip\201C_Proj\tmp\swa_submission_fresh_clone\artifacts\reproduction\fresh-clone-check\max_batch_search

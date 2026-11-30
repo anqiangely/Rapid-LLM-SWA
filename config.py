@@ -1394,13 +1394,22 @@ class AttentionWindowConfig:
     Every other layer is LOCAL: it attends to at most the last ``window_size``
     tokens. With N = 6 that is layers 5, 11, 17, ... global.
 
-    Nothing prices the window yet: validate_model_config refuses a model that
-    declares one with local layers.
+    Inference prefill timing, decode timing and KV memory share this rule.
     """
 
     window_size: int
     local_global_interval: int
     last_layer_global: bool
+
+    def is_global_layer(self, layer_index: int, num_layers: int) -> bool:
+        """Return whether a zero-based layer uses full-context attention."""
+        if self.local_global_interval <= 1:
+            return True
+
+        if self.last_layer_global and layer_index == num_layers - 1:
+            return True
+
+        return (layer_index + 1) % self.local_global_interval == 0
 
     @classmethod
     def from_dict(cls, window_dict: Dict[str, object]) -> "AttentionWindowConfig":
@@ -2458,12 +2467,6 @@ def validate_model_config(hw_config: HWConfig, model_config: ModelConfig) -> Non
         raise ValueError("Unsupported model config type for validation")
 
     window = getattr(getattr(model, "attention", None), "window", None)
-    if window is not None and int(window.local_global_interval) != 1:
-        raise ValueError(
-            "model_param.attention.window is declared, but nothing prices it yet: every "
-            "attention op is priced against the full KV context, so a local layer would be "
-            "charged as global. Remove the window block, or add the pricing."
-        )
 
     if model.use_moe and model.top_k > model.num_experts:
         raise ValueError("model_param.moe.top_k cannot exceed model_param.moe.num_experts")
@@ -2471,6 +2474,18 @@ def validate_model_config(hw_config: HWConfig, model_config: ModelConfig) -> Non
     run_type = str(getattr(model, "run_type", "training")).lower()
     attention_type = str(getattr(getattr(model, "attention", None), "attention_type", "mha")).lower()
     use_flashattention = bool(getattr(model, "use_flashattention", False))
+    if window is not None and any(
+        not window.is_global_layer(i, model.num_layers) for i in range(model.num_layers)
+    ):
+        backend = getattr(hw_config, "execution_backend", None)
+        if (run_type != "inference" or model.mode != "LLM"
+                or attention_type not in {"mha", "gqa"} or not use_flashattention
+                or str(getattr(backend, "model", "analytical")).lower() != "analytical"
+                or cp != 1):
+            raise ValueError(
+                "Sliding-window attention supports LLM inference with MHA/GQA, "
+                "FlashAttention, the analytical backend and cp=1."
+            )
     if run_type == "inference" and attention_type == "mla":
         decode_len = int(getattr(model, "decode_len", 0) or 0)
         if use_flashattention and decode_len > 0:

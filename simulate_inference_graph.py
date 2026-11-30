@@ -184,7 +184,20 @@ class DecodeGraph(Graph):
         if last_step not in sample_points:
             sample_points.append(last_step)
 
-        return sorted(sample_points)
+        model = getattr(self.model_config, "model_config", None)
+        window = getattr(getattr(model, "attention", None), "window", None)
+        if window is not None and any(
+            not window.is_global_layer(i, self.config.num_layers)
+            for i in range(self.config.num_layers)
+        ):
+            # Local KV growth stops when prompt + step + 1 reaches the window.
+            # Sample around that knee so first/last interpolation cannot hide it.
+            knee_step = window.window_size - self.config.seq_len - 1
+            for step_id in (knee_step - 1, knee_step, knee_step + 1):
+                if 0 <= step_id < self.config.decode_len and step_id not in sample_points:
+                    sample_points.append(step_id)
+
+        return sorted(set(sample_points))
 
     def _execute_decode_step(
         self,
@@ -272,15 +285,18 @@ class DecodeGraph(Graph):
             )
         return result.total_time, energy
 
-    def _integrate_decode_samples(self, samples: List[DecodeSample]) -> float:
+    def _integrate_decode_samples(self, samples: List[DecodeSample]) -> Tuple[float, float]:
         """
-        Integrate execution times between sample points using linear interpolation.
-
-        Since attention cost grows linearly, we can use trapezoid rule integration
-        to get accurate total time from sparse samples.
+        Sum costs at integer decode steps, linearly interpolating missing steps.
+        With every step sampled this is exactly the discrete sum. Sparse sampling
+        remains an approximation when kernel selection makes costs nonlinear.
         """
         if not samples:
             raise ValueError("No decode samples available for integration")
+        if samples[0].step_id != 0 or any(
+            not 0 <= sample.step_id < self.config.decode_len for sample in samples
+        ):
+            raise ValueError("Samples must start at step zero and lie inside decode")
 
         total_time = 0.0
         total_energy = 0.0
@@ -301,17 +317,19 @@ class DecodeGraph(Graph):
             if step_gap <= 0:
                 raise ValueError("Sample points must be strictly increasing")
 
-            midpoint = 0.5 * (prev_sample.execution_time + sample.execution_time)
-            segment_time = midpoint * step_gap
+            # Sum positions prev+1 ... current, excluding the already counted
+            # left endpoint. Their interpolation weights sum to (gap+1)/2.
+            segment_time = ((step_gap - 1) * prev_sample.execution_time
+                            + (step_gap + 1) * sample.execution_time) / 2
             total_time += segment_time
 
-            midpoint_energy = 0.5 * (prev_sample.execution_energy + sample.execution_energy)
-            segment_energy = midpoint_energy * step_gap
+            segment_energy = ((step_gap - 1) * prev_sample.execution_energy
+                              + (step_gap + 1) * sample.execution_energy) / 2
             total_energy += segment_energy
 
             print(
                 f"[decode] integration segment {prev_sample.step_id}->{sample.step_id}: "
-                f"width={step_gap}, midpoint={midpoint:.4f}s, contribution={segment_time:.4f}s"
+                f"steps={step_gap}, contribution={segment_time:.4f}s"
             )
 
         last_sample = samples[-1]

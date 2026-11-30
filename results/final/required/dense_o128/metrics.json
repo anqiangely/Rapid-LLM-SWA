@@ -1,0 +1,23 @@
+{
+  "attention": "dense",
+  "batch": 16,
+  "prompt_tokens": 8192,
+  "output_tokens": 128,
+  "prefill_seconds": 5.806142275884923,
+  "decode_seconds": 2.3321533095530045,
+  "decode_ms_per_token": 18.219947730882847,
+  "decode_tokens_per_second": 878.1583919080058,
+  "time_to_first_token_seconds": 5.824294575765401,
+  "total_seconds": 8.138295585437927,
+  "peak_memory_gib": 88.24249267578125,
+  "fits_memory": false,
+  "prefill_peak_gib_reported": 88.24,
+  "decode_peak_gib_reported": 24.5,
+  "kv_cache_prefill_store_bytes": 18253611008.0,
+  "kv_cache_decode_store_bytes": 285212672.0,
+  "kv_cache_decode_fetch_bytes": 2354715820032.0,
+  "kv_cache_prefill_resident_bytes": 18253611008.0,
+  "kv_cache_final_resident_bytes": 18538823680.0,
+  "kv_cache_decode_logical_fetch_bytes": 2354858426368.0,
+  "kv_cache_accounting_scope": "Logical payload for the effective transformer batch, summed over all layers before TP/PP sharding; not physical HBM traffic. Store counters include entries later evicted or overwritten. kv_cache_decode_fetch_bytes retains the legacy dense approximation; kv_cache_decode_logical_fetch_bytes is the exact layer-aware discrete sum."
+}

@@ -1852,7 +1852,7 @@ class Graph:
             mapping = transient_by_kind_moe if getattr(node, "is_moe_layer", False) and _is_transformer_block(node) else transient_by_kind_dense
             return _bytes_for_kind(mem_kind, mapping)
 
-        def _collect_graph_layout(root_obj: Any) -> Tuple[int, List[int], List[int]]:
+        def _collect_graph_layout(root_obj: Any) -> Tuple[int, List[int], List[int], List[List[int]]]:
             base_devices_local = max(1, int(self.pp) if self.pp else 1)
             max_hw_id_local = -1
             dense_layers_by_device: Dict[int, Set[Any]] = {}
@@ -1902,10 +1902,15 @@ class Graph:
 
             dense_counts = [len(dense_layers_by_device.get(idx, ())) for idx in range(base_devices_local)]
             moe_counts = [len(moe_layers_by_device.get(idx, ())) for idx in range(base_devices_local)]
-            return base_devices_local, dense_counts, moe_counts
+            layer_indices = [
+                sorted(dense_layers_by_device.get(idx, set()) | moe_layers_by_device.get(idx, set()))
+                for idx in range(base_devices_local)
+            ]
+            return base_devices_local, dense_counts, moe_counts, layer_indices
 
         write_memory_logs = _env_flag("RAPID_DEBUG_MEMORY") or _env_flag("RAPID_MEMORY_EVENT_LOGS")
-        base_devices, transformer_dense_layers_per_device, transformer_moe_layers_per_device = _collect_graph_layout(root)
+        (base_devices, transformer_dense_layers_per_device, transformer_moe_layers_per_device,
+         transformer_layer_indices_per_device) = _collect_graph_layout(root)
 
         class _MemorySnapshot:
             def __init__(self, num_devices: int, output_dir: Optional[str], file_basename: str) -> None:
@@ -2064,8 +2069,8 @@ class Graph:
         kv_cache_bytes_per_layer = memory_data.get("kv_cache_bytes_per_layer", 0.0)
         # Course helper H3 (Project 2): optional list with one KV-cache size per layer.
         # When present, each device holds the sum over its own layers instead of
-        # kv_cache_bytes_per_layer * layer_count. Devices hold consecutive layers in
-        # device order. When absent nothing changes.
+        # kv_cache_bytes_per_layer * layer_count. Use actual layer indices: tensor
+        # parallel ranks can hold shards of the same layers. When absent nothing changes.
         kv_cache_bytes_by_layer = memory_data.get("kv_cache_bytes_by_layer")
         layer_offset = 0
         extra_static_bytes_per_device = memory_data.get("extra_static_bytes_per_device", {}) or {}
@@ -2089,7 +2094,11 @@ class Graph:
                     layer_count = 1
                 static_bytes = (weight_mem_per_layer_dense * dense_count) + (weight_mem_per_layer_moe * moe_count)
                 if kv_cache_bytes_by_layer is not None:
-                    static_bytes += sum(kv_cache_bytes_by_layer[layer_offset:layer_offset + layer_count])
+                    layer_indices = transformer_layer_indices_per_device[idx]
+                    if layer_indices:
+                        static_bytes += sum(kv_cache_bytes_by_layer[i] for i in layer_indices)
+                    else:
+                        static_bytes += sum(kv_cache_bytes_by_layer[layer_offset:layer_offset + layer_count])
                 elif kv_cache_bytes_per_layer:
                     static_bytes += kv_cache_bytes_per_layer * layer_count
                 layer_offset += layer_count

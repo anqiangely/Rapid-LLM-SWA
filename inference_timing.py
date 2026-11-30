@@ -20,6 +20,7 @@ import os
 from types import SimpleNamespace
 from typing import Dict, List, Optional, Tuple, Mapping, Set
 from train_timing import (
+    ExecutionMode,
     LLMExecutionDispatcher,
     TimeCalculationLLM,
     GemmType,
@@ -636,6 +637,39 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
                 query_tokens=query_tokens,
             )
 
+        # H4: price each local layer at its capped KV context. Rebuild its GEMM
+        # shapes rather than reusing the full-context attention shapes above.
+        # Keep the original path for all-global layers and windows that cover
+        # the context, including its exact floating-point operation order.
+        block_timings_by_kind = None
+        layer_block_kinds = ()
+        window = self._raw_model_config.model_config.attention.window
+        if window is not None and total_seq_len > window.window_size:
+            local_layers = [
+                not window.is_global_layer(i, self.num_layers)
+                for i in range(self.num_layers)
+            ]
+            if any(local_layers):
+                if self.execution_mode != ExecutionMode.ANALYTICAL:
+                    raise NotImplementedError(
+                        "Sliding-window decode layer timings require the analytical backend."
+                    )
+                block_timings_by_kind = {}
+                layer_block_kinds = []
+                for i, is_local in enumerate(local_layers):
+                    use_moe_layer = bool(moe_layers_active and self.moe_layer_mask[i])
+                    kind = "moe" if use_moe_layer else "dense"
+                    if is_local:
+                        kind = f"local_{kind}"
+                        if kind not in block_timings_by_kind:
+                            block_timings_by_kind[kind] = self._build_decode_transformer_results(
+                                batch_size=batch_size,
+                                total_seq_len=window.window_size,
+                                use_moe_layer=use_moe_layer,
+                                query_tokens=query_tokens,
+                            )
+                    layer_block_kinds.append(kind)
+
         output_act_bytes = decode_gemm_shapes_dense["qkv_proj"][0] * decode_gemm_shapes_dense["qkv_proj"][1] * self.precision_bytes
         energy = self.calc_energy(transformer_timings, output_act_bytes)
 
@@ -667,8 +701,8 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
             include_pipeline_backward=False,
             include_transformer_backward=False,
             gemm_shapes=decode_gemm_shapes_moe if self.use_moe else decode_gemm_shapes_dense,
-            block_timings_by_kind=None,  # helper H4: extra layer kinds (Project 2)
-            layer_block_kinds=(),
+            block_timings_by_kind=block_timings_by_kind,
+            layer_block_kinds=layer_block_kinds,
         ), energy
     
     def calc_energy(self, transformer_timings: Dict[str, OperationTiming], cross_layer_comm) -> float:
@@ -724,6 +758,43 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
                 (total_comm_bytes * energy_comm_byte)   
         
         return total_energy
+
+    def _build_local_prefill_results(
+        self,
+        transformer_timings: Dict[str, OperationTiming],
+        node_breakdown: Dict[str, float],
+        *,
+        batch_size: int,
+        seq_len: int,
+        window_size: int,
+    ) -> Tuple[Dict[str, OperationTiming], Dict[str, float]]:
+        """Reuse full-prompt projections/FFN and replace only FlashAttention."""
+        _, compute, comm, comm_bytes, memory = self.flash_attention_kernel_forward(
+            batch_size, self.hidden_dim, seq_len, self.num_heads, self.kv_heads,
+            self.hw_config.tech_config.core.num_bundles, window_size=window_size,
+        )
+        local = dict(transformer_timings)
+        local["attention"] = OperationTiming(
+            "attention",
+            forward=DirectionTiming(
+                compute_time=compute, comm_time=comm, comm_bytes=int(comm_bytes or 0),
+                memory_accesses=self._mem_levels(memory),
+            ),
+            backward=None,
+        )
+        nodes = dict(node_breakdown)
+        nodes["transformer_time_f"] = (
+            local["qkv_proj"].total_forward_time()
+            + local["attention"].total_forward_time()
+            + local["output_proj"].total_forward_time()
+            + OperationGroup("MLP", operations=(local["ffn1"], local["gelu"], local["ffn2"])).forward_total_time()
+            + local["layernorm1"].total_forward_time()
+            + local["layernorm2"].total_forward_time()
+        )
+        for name in ("router", "moe_dispatch", "moe_combine"):
+            if name in local:
+                nodes["transformer_time_f"] += local[name].total_forward_time()
+        return local, nodes
 
 
 
@@ -783,6 +854,31 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
                     use_moe_override=True,
                 )
 
+            block_timings_by_kind = None
+            layer_block_kinds = ()
+            window = self._raw_model_config.model_config.attention.window
+            if window is not None and prefill_len > window.window_size:
+                local_layers = [
+                    not window.is_global_layer(i, self.num_layers)
+                    for i in range(self.num_layers)
+                ]
+                if any(local_layers):
+                    block_timings_by_kind = {}
+                    layer_block_kinds = []
+                    for i, is_local in enumerate(local_layers):
+                        is_moe = bool(self.use_moe and self.moe_layer_mask[i])
+                        kind = "moe" if is_moe else "dense"
+                        if is_local:
+                            kind = f"local_{kind}"
+                            if kind not in block_timings_by_kind:
+                                block_timings_by_kind[kind] = self._build_local_prefill_results(
+                                    moe_transformer_timings if is_moe else transformer_timings,
+                                    moe_node_breakdown if is_moe else node_breakdown,
+                                    batch_size=batch_size, seq_len=prefill_len,
+                                    window_size=window.window_size,
+                                )
+                        layer_block_kinds.append(kind)
+
             output_act_bytes = batch_size * prefill_len * hidden_dim * self.precision_bytes
             total_energy = self.calc_energy(transformer_timings, output_act_bytes)
 
@@ -828,8 +924,8 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
                 vocab_size=vocab_size,
                 include_pipeline_backward=False,
                 include_transformer_backward=False,
-                block_timings_by_kind=None,  # helper H4: extra layer kinds (Project 2)
-                layer_block_kinds=(),
+                block_timings_by_kind=block_timings_by_kind,
+                layer_block_kinds=layer_block_kinds,
             )
 
             self.pipeline_graph = pipeline_graph
@@ -1043,6 +1139,47 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
         # decode_time, decode_energy, decode_samples = inference_engine._build_decode_graph()
         return inference_engine._build_decode_graph()
 
+    def _logical_kv_cache_metrics(self, token_bytes, prompt_len: int, decode_len: int) -> dict:
+        """Count logical KV payload; this does not price or simulate memory access.
+
+        ``token_bytes`` covers one position in one layer across the effective
+        transformer batch, before tensor/pipeline sharding. Each decode step
+        includes its current position: context = prompt_len + step_id + 1.
+        The same byte-size helper supports dense attention formats; active SWA
+        follows the existing MHA/GQA layer classification. Physical transactions,
+        allocator overhead and tile rereads are outside these counters.
+        """
+        window = self._raw_model_config.model_config.attention.window
+        global_layers = self.num_layers if window is None else sum(
+            window.is_global_layer(i, self.num_layers) for i in range(self.num_layers)
+        )
+        local_layers = self.num_layers - global_layers
+        final_context = prompt_len + decode_len
+        global_reads = decode_len * prompt_len + decode_len * (decode_len + 1) // 2
+        if local_layers:
+            width = window.window_size
+            growing_steps = min(decode_len, max(0, width - prompt_len))
+            local_reads = (growing_steps * prompt_len + growing_steps * (growing_steps + 1) // 2
+                           + (decode_len - growing_steps) * width)
+            prefill_local = min(prompt_len, width)
+            final_local = min(final_context, width)
+        else:
+            local_reads = prefill_local = final_local = 0
+        return {
+            "kv_cache_prefill_resident_bytes": token_bytes * (
+                global_layers * prompt_len + local_layers * prefill_local),
+            "kv_cache_final_resident_bytes": token_bytes * (
+                global_layers * final_context + local_layers * final_local),
+            "kv_cache_decode_logical_fetch_bytes": token_bytes * (
+                global_layers * global_reads + local_layers * local_reads),
+            "kv_cache_accounting_scope": (
+                "Logical payload for the effective transformer batch, summed over all layers before TP/PP sharding; "
+                "not physical HBM traffic. Store counters include entries later evicted or overwritten. "
+                "kv_cache_decode_fetch_bytes retains the legacy dense approximation; "
+                "kv_cache_decode_logical_fetch_bytes is the exact layer-aware discrete sum."
+            ),
+        }
+
     def calc_total_inference_time(self) -> dict:
         """
         Calculate complete inference time including prefill + decode phases.
@@ -1086,6 +1223,8 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
         decode_fetch_bytes = token_bytes * num_layers * (
             decode_len * (prefill_len + self.seq_len) // 2
         )
+        # Preserve legacy counters; report exact SWA-aware accounting separately.
+        logical_kv = self._logical_kv_cache_metrics(token_bytes, prefill_len, decode_len)
 
         def _to_gib(byte_val: int) -> str:
             gib_val = byte_val / (1024 ** 3)
@@ -1111,6 +1250,13 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
                 f"decode_store={_to_gib(decode_store_bytes)}, "
                 f"decode_fetch={_to_gib(decode_fetch_bytes)}"
             )
+            print(
+                "[kv-cache-logical] "
+                f"prefill_resident={logical_kv['kv_cache_prefill_resident_bytes'] / 1024**3:.6f} GiB, "
+                f"final_resident={logical_kv['kv_cache_final_resident_bytes'] / 1024**3:.6f} GiB, "
+                f"decode_fetch_exact={logical_kv['kv_cache_decode_logical_fetch_bytes'] / 1024**3:.6f} GiB; "
+                "legacy decode_fetch above is unchanged; logical payload, not measured HBM traffic"
+            )
         
         total_energy = prefill_energy + decode_energy
         prefill_denom = self._effective_transformer_batch() * prefill_len
@@ -1135,6 +1281,7 @@ class TimeCalculationLLMInference(TimeCalculationLLM):
             "kv_cache_decode_store_bytes": decode_store_bytes,
             "kv_cache_decode_fetch_bytes": decode_fetch_bytes,
             "decode_tokens_per_s": decode_rates,
+            **logical_kv,
         }
 
     @staticmethod

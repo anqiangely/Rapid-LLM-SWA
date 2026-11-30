@@ -1,0 +1,12 @@
+{
+  "unique_simulated_or_verified_cases": 158,
+  "capacity_profiles": 36,
+  "new_simulations": 158,
+  "verified_legacy_cases": 0,
+  "input_and_exact_yaml_checks": true,
+  "exact_peak_capacity_flags": true,
+  "all_capacity_boundaries_verified": true,
+  "short_and_full_window_controls": true,
+  "infeasible_pair_speedups_are_null": true,
+  "fresh_legacy_audits": []
+}

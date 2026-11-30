@@ -1,0 +1,19 @@
+{
+  "batch": 16,
+  "prompt_tokens": 8192,
+  "output_tokens": 128,
+  "weights_gib": 7.22686767578125,
+  "dense_prefill_kv_gib": 17.0,
+  "swa_prefill_kv_gib": 4.3125,
+  "prefill_vocabulary_output_buffer_gib": 64.015625,
+  "dense_prefill_peak_gib": 88.24249267578125,
+  "swa_prefill_peak_gib": 75.55499267578125,
+  "buffer_formula": "batch * prompt_tokens * vocab_size * activation_bytes",
+  "buffer_shape": [
+    16,
+    8192,
+    262208
+  ],
+  "activation_bytes": 2,
+  "scope": "Current RAPID-LLM full-prompt output-buffer assumption; real framework allocation has not been validated."
+}

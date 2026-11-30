@@ -1,0 +1,3 @@
+model,context_tokens,window_tokens,dense_kv_gib,swa_kv_gib,published_reduction_ratio,simulated_reduction_ratio,ratio_relative_error,source_url,scope
+Mistral 7B v0.1,8192,4096,1.0,0.5,2.0,2.0,0.0,https://mistral.ai/news/announcing-mistral-7b/,architecture/cache storage ratio
+Mistral 7B v0.1,32768,4096,4.0,0.5,8.0,8.0,0.0,https://arxiv.org/html/2310.06825v1,architecture/cache storage ratio

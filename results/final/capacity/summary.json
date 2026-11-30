@@ -1,0 +1,50 @@
+[
+  {
+    "attention": "dense",
+    "prompt_tokens": 8192,
+    "output_tokens": 128,
+    "capacity_gib": 80.0,
+    "max_batch": 14,
+    "peak_at_max_gib": 78.11553955078125,
+    "first_failing_batch": 15,
+    "peak_at_next_gib": 83.17901611328125,
+    "prefill_seconds_at_max": 5.0796799151231,
+    "decode_ms_per_token_at_max": 17.057467537167327
+  },
+  {
+    "attention": "swa",
+    "prompt_tokens": 8192,
+    "output_tokens": 128,
+    "capacity_gib": 80.0,
+    "max_batch": 17,
+    "peak_at_max_gib": 79.82550048828125,
+    "first_failing_batch": 18,
+    "peak_at_next_gib": 84.09600830078125,
+    "prefill_seconds_at_max": 4.864006280199892,
+    "decode_ms_per_token_at_max": 11.783671467385977
+  },
+  {
+    "attention": "dense",
+    "prompt_tokens": 8192,
+    "output_tokens": 256,
+    "capacity_gib": 80.0,
+    "max_batch": 14,
+    "peak_at_max_gib": 78.11553955078125,
+    "first_failing_batch": 15,
+    "peak_at_next_gib": 83.17901611328125,
+    "prefill_seconds_at_max": 5.0796799151231,
+    "decode_ms_per_token_at_max": 17.11712548398155
+  },
+  {
+    "attention": "swa",
+    "prompt_tokens": 8192,
+    "output_tokens": 256,
+    "capacity_gib": 80.0,
+    "max_batch": 17,
+    "peak_at_max_gib": 79.82550048828125,
+    "first_failing_batch": 18,
+    "peak_at_next_gib": 84.09600830078125,
+    "prefill_seconds_at_max": 4.864006280199892,
+    "decode_ms_per_token_at_max": 11.79432467217423
+  }
+]

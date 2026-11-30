@@ -1,0 +1,26 @@
+[
+  {
+    "model": "Mistral 7B v0.1",
+    "context_tokens": 8192,
+    "window_tokens": 4096,
+    "dense_kv_gib": 1.0,
+    "swa_kv_gib": 0.5,
+    "published_reduction_ratio": 2.0,
+    "simulated_reduction_ratio": 2.0,
+    "ratio_relative_error": 0.0,
+    "source_url": "https://mistral.ai/news/announcing-mistral-7b/",
+    "scope": "architecture/cache storage ratio"
+  },
+  {
+    "model": "Mistral 7B v0.1",
+    "context_tokens": 32768,
+    "window_tokens": 4096,
+    "dense_kv_gib": 4.0,
+    "swa_kv_gib": 0.5,
+    "published_reduction_ratio": 8.0,
+    "simulated_reduction_ratio": 8.0,
+    "ratio_relative_error": 0.0,
+    "source_url": "https://arxiv.org/html/2310.06825v1",
+    "scope": "architecture/cache storage ratio"
+  }
+]

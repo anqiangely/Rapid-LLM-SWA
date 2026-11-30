@@ -31,8 +31,8 @@ Four small hooks are in the code. Each is off by default and changes no number u
   layer. `"dense"` and `"moe"` are the two templates it already builds; any other name must be a
   key of `block_timings_by_kind`, mapped to a `(transformer_timings, node_breakdown)` pair built
   like the dense one (for example by `_build_decode_transformer_results`). Each layer then takes
-  `transformer_time_f` of its own kind. Both arguments are already passed, empty, in
-  `prepare_decode_graphs` (decode) and `calc_time` (prefill).
+  `transformer_time_f` of its own kind. Project 2 supplies these in
+  `prepare_decode_graphs` (decode) and `calc_time` (prefill); without a window they stay empty.
 
 ## Where to start, by project
 
@@ -60,11 +60,15 @@ batch each side can hold. No multi-GPU or routing code is needed.
 ### Project 2: sliding-window attention (Gemma 3 4B)
 
 Gemma 3 has 5 local layers, which attend only to the last w = 1024 tokens, for every global layer.
-Today RAPID-LLM refuses such a model. Make it price local layers in decode, prefill and memory,
-and compare with dense attention: time per token, prefill time, peak memory and largest batch.
+Local layers are now priced in decode, prefill and KV memory for analytical inference
+with FlashAttention and cp=1. Compare with dense attention: time per token, prefill time,
+peak memory and largest batch. `python run_swa_evaluation.py` reproduces the required
+batch-16 dense/SWA comparisons for output lengths 128 and 256.
+Use the [Project 2 instructions](README.md#setup-and-full-reproduction) for the pinned
+environment, full reproduction command, and output directory options.
 
 - `AttentionWindowConfig` (config.py) holds the parsed window and the local/global layer rule; the
-  refusal is in `validate_model_config`. The window reaches the timing object as
+  supported execution modes are checked in `validate_model_config`. The window reaches the timing object as
   `self._raw_model_config.model_config.attention.window`.
 - H4: price a local layer once (decode: `_build_decode_transformer_results` at a context of
   min(S, w)), name each layer's kind in `layer_block_kinds`, and pass both where

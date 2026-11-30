@@ -1,0 +1,9 @@
+[decode] sample step 0: seq_len=65537, time=0.0097s
+[decode] sample step 127: seq_len=65664, time=0.0097s
+[decode] integration segment 0->127: steps=127, contribution=1.2258s
+[decode] total interpolated decode time: 1.2355s, energy: 0.8965J from 2 samples
+[prefill] time: 3.2923s, [decode] time: 1.2355s, [total] time: 4.5278s
+[kv-cache] prefill_store=8.5 GiB, decode_store=0.0 GiB, decode_fetch=1.1 TiB
+[kv-cache-logical] prefill_resident=1.363281 GiB, final_resident=1.365723 GiB, decode_fetch_exact=174.657471 GiB; legacy decode_fetch above is unchanged; logical payload, not measured HBM traffic
+[prefill] energy: 7.49J, energy/tok: 114.35µJ [decode] energy: 896.48mJ, energy/tok: 7.00mJ [total] energy: 8.39J, energy/tok: 127.78µJ
+{"attention": "swa", "batch": 1, "prompt_tokens": 65536, "output_tokens": 128, "prefill_seconds": 3.292332834266412, "decode_seconds": 1.2354678861362516, "decode_ms_per_token": 9.652092860439465, "decode_tokens_per_second": 103.60447360578641, "time_to_first_token_seconds": 3.3019843061607252, "total_seconds": 4.527800720402664, "peak_memory_gib": 40.59796142578125, "fits_memory": true, "prefill_peak_gib_reported": 40.6, "decode_peak_gib_reported": 8.59, "kv_cache_prefill_store_bytes": 9126805504.0, "kv_cache_decode_store_bytes": 17825792.0, "kv_cache_decode_fetch_bytes": 1169371955200.0, "kv_cache_prefill_resident_bytes": 1463812096.0, "kv_cache_final_resident_bytes": 1466433536.0, "kv_cache_decode_logical_fetch_bytes": 187537031168.0, "kv_cache_accounting_scope": "Logical payload for the effective transformer batch, summed over all layers before TP/PP sharding; not physical HBM traffic. Store counters include entries later evicted or overwritten. kv_cache_decode_fetch_bytes retains the legacy dense approximation; kv_cache_decode_logical_fetch_bytes is the exact layer-aware discrete sum."}

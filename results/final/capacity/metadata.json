@@ -1,0 +1,18 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "base_commit": "05e7aa5eff92880cd01df7636fa8953f8564a342",
+  "source_sha256": {
+    "config.py": "d39b9c6c108f7edd393e6ceff0ce977f31ad651fe26b17a8a76b500c019e293a",
+    "train_timing.py": "ca64179512afad5763061be688b604ef157daa63dbadf69147719ccc6040a95f",
+    "inference_timing.py": "6a63c379611f8a4f26ff3e47a55fa3d557403cff13ad1724d6f01ccb3e530586",
+    "llm_util.py": "555989e4e1b7ccccfd4084880fd03c8b6358243c3b813631cdb4e3f35d1dc644",
+    "memory_estimation.py": "e456caa274acf6868ffb97cd527aea729824d93ba63a34877dc9e3c305e74d12",
+    "simulate_train_graph.py": "ca301363e93f00eb5bdbaef0a6a9d87afbfd9b9fe2550a6cbda19619c91db36f",
+    "simulate_inference_graph.py": "14c312b2db3f0ebefc6ab0b4db48a735b02f66317f7ab063d3cb591d3ca41159",
+    "run_swa_evaluation.py": "e799f0affadf4fb53593d583aa4541e245a4e35db19e92aacb36da266d54c3e9",
+    "configs\\model-config\\course_project\\gemma_3_4b_inf.yaml": "7dcae50a2d8b22d9b403ba288c2d50e280b9d69a0fea85e41d663c12cb27a45c",
+    "configs\\hardware-config\\course_project\\a100_80GB_1gpu.yaml": "2909ee54c67890fcdf4038162ab5bfec39d9b88d3c4e7f8a996419342c20e886",
+    "run_max_batch_search.py": "8165bb33b7e99cd0faeab376470959956d1d1c33c321a053e1ed946650178b88"
+  },
+  "search_method": "Seed from matching batch-16 results, then bracket and bisect; rerun B and B+1."
+}

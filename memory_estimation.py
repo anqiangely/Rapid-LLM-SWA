@@ -623,36 +623,52 @@ class MemoryEstimator:
         persistent_bytes_by_kind = persistent_bytes_by_kind_dense
         transient_bytes_by_kind = transient_bytes_by_kind_dense
 
+        kv_cache_bytes_by_layer = None
         if mode != "training" and kv_cache_tokens:
             # KV cache stores K and V tensors with shape (kv_heads, head_dim, seq).
             # For GQA/MQA, kv_heads < num_heads, so we must use kv_heads directly
             # rather than deriving from the attention score GEMM (which uses Q heads).
             kv_tokens = int(kv_cache_tokens)
-            if getattr(tc, "attention_type", "mha") == "mla":
-                per_token_bytes = llm_util.mla_kv_cache_token_bytes(
-                    batch_size=batch_size,
-                    kv_lora_rank=getattr(tc, "kv_lora_rank", 0),
-                    qk_rope_head_dim=getattr(tc, "qk_rope_head_dim", 0),
-                    precision_bytes=precision.kv_cache,
-                )
-                kv_tokens_local = math.ceil(float(kv_tokens) / float(max(1, cp)))
-                kv_cache_bytes_per_layer = (
-                    float(per_token_bytes) * float(kv_tokens_local)
-                )
-            else:
+            def _kv_bytes_for_tokens(tokens: int) -> float:
+                if getattr(tc, "attention_type", "mha") == "mla":
+                    per_token_bytes = llm_util.mla_kv_cache_token_bytes(
+                        batch_size=batch_size,
+                        kv_lora_rank=getattr(tc, "kv_lora_rank", 0),
+                        qk_rope_head_dim=getattr(tc, "qk_rope_head_dim", 0),
+                        precision_bytes=precision.kv_cache,
+                    )
+                    kv_tokens_local = math.ceil(float(tokens) / float(max(1, cp)))
+                    return float(per_token_bytes) * float(kv_tokens_local)
                 kv_heads = int(getattr(tc, "kv_heads", tc.num_heads))
                 head_dim = getattr(tc, "head_dim", None)
                 if head_dim is None:
                     head_dim = tc.hidden_dim // tc.num_heads
                 kv_heads_per_tp = math.ceil(kv_heads / tp)
-                kv_cache_bytes_per_layer = (
+                return (
                     float(batch_size)
                     * float(kv_heads_per_tp)
                     * float(head_dim)
-                    * float(kv_tokens)
+                    * float(tokens)
                     * float(precision.kv_cache)
                     * 2.0
                 )
+
+            # Preserve the scalar path exactly when every layer has the same
+            # cache size. H3 overrides it only when local layers actually shrink.
+            kv_cache_bytes_per_layer = _kv_bytes_for_tokens(kv_tokens)
+            model = getattr(getattr(tc, "_raw_model_config", None), "model_config", None)
+            window = getattr(getattr(model, "attention", None), "window", None)
+            if window is not None and kv_tokens > window.window_size:
+                local_layers = [
+                    not window.is_global_layer(i, tc.num_layers)
+                    for i in range(tc.num_layers)
+                ]
+                if any(local_layers):
+                    local_bytes = _kv_bytes_for_tokens(window.window_size)
+                    kv_cache_bytes_by_layer = [
+                        local_bytes if is_local else kv_cache_bytes_per_layer
+                        for is_local in local_layers
+                    ]
 
         param_gather_bytes = 0.0
         if mode == "training" and zero3_ephemeral_peak_bytes and dp > 1 and zero_stage >= 3:
@@ -661,7 +677,7 @@ class MemoryEstimator:
         if use_moe:
             transformer_mem_layer_moe = transformer_act_layer_moe + weight_memory_layer_moe
 
-        return {
+        memory_data = {
             "activation_mem_per_layer": transformer_act_layer_dense,
             "activation_mem_per_layer_inference": transformer_act_layer_inf_dense,
             "weight_mem_per_layer": weight_memory_layer_dense,
@@ -694,6 +710,9 @@ class MemoryEstimator:
             "zero3_ephemeral_peak_bytes": zero3_ephemeral_peak_bytes,
             "param_gather_bytes": param_gather_bytes,
         }
+        if kv_cache_bytes_by_layer is not None:
+            memory_data["kv_cache_bytes_by_layer"] = kv_cache_bytes_by_layer
+        return memory_data
 
     def simulate_peak(
         self,

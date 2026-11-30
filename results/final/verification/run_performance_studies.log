@@ -1,0 +1,209 @@
+Latency design: 100 unique cases; capacity design: 36 distinct profiles
+[1 cases] w1024_g6_b1_s512_o128: prefill=0.0230s, decode=8.9900ms, peak=7.543GiB (new_simulation)
+[2 cases] dense_b1_s512_o128: prefill=0.0230s, decode=8.9900ms, peak=7.543GiB (new_simulation)
+[3 cases] w1024_g6_b1_s1024_o128: prefill=0.0385s, decode=9.0204ms, peak=7.860GiB (new_simulation)
+[4 cases] dense_b1_s1024_o128: prefill=0.0385s, decode=9.0241ms, peak=7.860GiB (new_simulation)
+[5 cases] dense_b4_s512_o128: prefill=0.0691s, decode=9.1997ms, peak=8.493GiB (new_simulation)
+[6 cases] w1024_g6_b4_s512_o128: prefill=0.0691s, decode=9.1997ms, peak=8.493GiB (new_simulation)
+[7 cases] dense_b8_s512_o128: prefill=0.1320s, decode=9.4792ms, peak=9.759GiB (new_simulation)
+[8 cases] w1024_g6_b8_s512_o128: prefill=0.1320s, decode=9.4792ms, peak=9.759GiB (new_simulation)
+[9 cases] dense_b4_s1024_o128: prefill=0.1358s, decode=9.3360ms, peak=9.759GiB (new_simulation)
+[10 cases] w1024_g6_b4_s1024_o128: prefill=0.1358s, decode=9.3214ms, peak=9.759GiB (new_simulation)
+[11 cases] dense_b1_s4096_o128: prefill=0.1582s, decode=9.2286ms, peak=9.759GiB (new_simulation)
+[12 cases] w1024_g6_b1_s4096_o128: prefill=0.1444s, decode=9.0505ms, peak=9.419GiB (new_simulation)
+[13 cases] dense_b8_s1024_o128: prefill=0.2650s, decode=9.7519ms, peak=12.290GiB (new_simulation)
+[14 cases] w1024_g6_b8_s1024_o128: prefill=0.2650s, decode=9.7226ms, peak=12.290GiB (new_simulation)
+[15 cases] dense_b1_s8192_o128: prefill=0.3698s, decode=9.5013ms, peak=12.290GiB (new_simulation)
+[16 cases] w1024_g6_b1_s8192_o128: prefill=0.2930s, decode=9.0906ms, peak=11.497GiB (new_simulation)
+[17 cases] dense_b4_s4096_o128: prefill=0.6126s, decode=10.1542ms, peak=17.354GiB (new_simulation)
+[18 cases] w1024_g6_b4_s4096_o128: prefill=0.5576s, decode=9.4417ms, peak=15.994GiB (new_simulation)
+[19 cases] w1024_g6_b8_s4096_o128: prefill=1.1081s, decode=9.9633ms, peak=24.762GiB (new_simulation)
+[20 cases] dense_b8_s4096_o128: prefill=1.2182s, decode=11.3883ms, peak=27.481GiB (new_simulation)
+[21 cases] dense_b1_s16384_o128: prefill=0.9718s, decode=10.0468ms, peak=17.354GiB (new_simulation)
+[22 cases] w1024_g6_b1_s16384_o128: prefill=0.6158s, decode=9.1708ms, peak=15.655GiB (new_simulation)
+[23 cases] dense_b4_s8192_o128: prefill=1.4577s, decode=11.2451ms, peak=27.481GiB (new_simulation)
+[24 cases] w1024_g6_b4_s8192_o128: prefill=1.1505s, decode=9.6021ms, peak=24.309GiB (new_simulation)
+[25 cases] dense_b1_s32768_o128: prefill=2.8943s, decode=11.1377ms, peak=27.481GiB (new_simulation)
+[26 cases] w1024_g6_b1_s32768_o128: prefill=1.3672s, decode=9.3312ms, peak=23.969GiB (new_simulation)
+[27 cases] dense_b8_s8192_o128: prefill=2.9081s, decode=13.5700ms, peak=47.735GiB (new_simulation)
+[28 cases] w1024_g6_b8_s8192_o128: prefill=2.2938s, decode=10.2841ms, peak=41.391GiB (new_simulation)
+[29 cases] dense_b4_s16384_o128: prefill=3.8659s, decode=13.4268ms, peak=47.735GiB (new_simulation)
+[30 cases] w1024_g6_b4_s16384_o128: prefill=2.4418s, decode=9.9230ms, peak=40.938GiB (new_simulation)
+[31 cases] dense_b8_s16384_o128: prefill=7.7217s, decode=17.9336ms, peak=88.242GiB (new_simulation)
+[32 cases] w1024_g6_b8_s16384_o128: prefill=4.8736s, decode=10.9258ms, peak=74.649GiB (new_simulation)
+[33 cases] dense_b1_s65536_o128: prefill=9.6126s, decode=13.3195ms, peak=47.735GiB (new_simulation)
+[34 cases] w1024_g6_b1_s65536_o128: prefill=3.2923s, decode=9.6521ms, peak=40.598GiB (new_simulation)
+[35 cases] dense_b4_s32768_o128: prefill=11.5528s, decode=17.7904ms, peak=88.242GiB (new_simulation)
+[36 cases] w1024_g6_b4_s32768_o128: prefill=5.4442s, decode=10.5647ms, peak=74.196GiB (new_simulation)
+[37 cases] dense_b2_s1024_o128: prefill=0.0710s, decode=9.1281ms, peak=8.493GiB (new_simulation)
+[38 cases] w1024_g6_b2_s1024_o128: prefill=0.0710s, decode=9.1207ms, peak=8.493GiB (new_simulation)
+[39 cases] dense_b12_s1024_o128: prefill=0.3954s, decode=10.1678ms, peak=14.822GiB (new_simulation)
+[40 cases] w1024_g6_b12_s1024_o128: prefill=0.3954s, decode=10.1239ms, peak=14.822GiB (new_simulation)
+[41 cases] dense_b14_s1024_o128: prefill=0.4589s, decode=10.3758ms, peak=16.088GiB (new_simulation)
+[42 cases] w1024_g6_b14_s1024_o128: prefill=0.4589s, decode=10.3245ms, peak=16.088GiB (new_simulation)
+[43 cases] dense_b15_s1024_o128: prefill=0.4917s, decode=10.4461ms, peak=16.721GiB (new_simulation)
+[44 cases] w1024_g6_b15_s1024_o128: prefill=0.4917s, decode=10.3912ms, peak=16.721GiB (new_simulation)
+[45 cases] dense_b1_s131072_o128: prefill=34.5395s, decode=17.6830ms, peak=88.242GiB (new_simulation)
+[46 cases] w1024_g6_b1_s131072_o128: prefill=8.8300s, decode=10.2938ms, peak=73.856GiB (new_simulation)
+[47 cases] dense_b16_s1024_o128: prefill=0.5228s, decode=10.5837ms, peak=17.354GiB (new_simulation)
+[48 cases] w1024_g6_b16_s1024_o128: prefill=0.5228s, decode=10.5251ms, peak=17.354GiB (new_simulation)
+[49 cases] dense_b8_s32768_o128: prefill=23.0998s, decode=26.6607ms, peak=169.258GiB (new_simulation)
+[50 cases] w1024_g6_b8_s32768_o128: prefill=10.8826s, decode=12.2092ms, peak=141.164GiB (new_simulation)
+[51 cases] dense_b17_s1024_o128: prefill=0.5570s, decode=10.6528ms, peak=17.987GiB (new_simulation)
+[52 cases] w1024_g6_b17_s1024_o128: prefill=0.5570s, decode=10.5905ms, peak=17.987GiB (new_simulation)
+[53 cases] dense_b18_s1024_o128: prefill=0.5885s, decode=10.7917ms, peak=18.620GiB (new_simulation)
+[54 cases] w1024_g6_b18_s1024_o128: prefill=0.5885s, decode=10.7257ms, peak=18.620GiB (new_simulation)
+[55 cases] dense_b32_s1024_o128: prefill=1.0386s, decode=12.2474ms, peak=27.481GiB (new_simulation)
+[56 cases] dense_b2_s8192_o128: prefill=0.7323s, decode=10.0826ms, peak=17.354GiB (new_simulation)
+[57 cases] w1024_g6_b32_s1024_o128: prefill=1.0386s, decode=12.1301ms, peak=27.481GiB (new_simulation)
+[58 cases] w1024_g6_b2_s8192_o128: prefill=0.5788s, decode=9.2611ms, peak=15.768GiB (new_simulation)
+[59 cases] dense_b64_s1024_o128: prefill=2.0701s, decode=15.5746ms, peak=47.735GiB (new_simulation)
+[60 cases] w1024_g6_b64_s1024_o128: prefill=2.0701s, decode=15.3402ms, peak=47.735GiB (new_simulation)
+[61 cases] dense_b4_s65536_o128: prefill=38.4243s, decode=26.5175ms, peak=169.258GiB (new_simulation)
+[62 cases] w1024_g6_b4_s65536_o128: prefill=13.1434s, decode=11.8481ms, peak=140.711GiB (new_simulation)
+[63 cases] dense_b12_s8192_o128: prefill=4.3593s, decode=15.8950ms, peak=67.989GiB (new_simulation)
+[64 cases] w1024_g6_b12_s8192_o128: prefill=3.4379s, decode=10.9661ms, peak=58.473GiB (new_simulation)
+[65 cases] dense_b14_s8192_o128: prefill=5.0797s, decode=17.0575ms, peak=78.116GiB (new_simulation)
+[66 cases] w1024_g6_b14_s8192_o128: prefill=4.0047s, decode=11.3071ms, peak=67.014GiB (new_simulation)
+[67 cases] dense_b15_s8192_o128: prefill=5.4449s, decode=17.6051ms, peak=83.179GiB (new_simulation)
+[68 cases] w1024_g6_b15_s8192_o128: prefill=4.2931s, decode=11.4440ms, peak=71.284GiB (new_simulation)
+[69 cases] dense_b16_s8192_o128: prefill=5.8061s, decode=18.2199ms, peak=88.242GiB (new_simulation)
+[70 cases] w1024_g6_b16_s8192_o128: prefill=4.5776s, decode=11.6481ms, peak=75.555GiB (new_simulation)
+[71 cases] dense_b2_s32768_o128: prefill=5.7814s, decode=13.3553ms, peak=47.735GiB (new_simulation)
+[72 cases] w1024_g6_b2_s32768_o128: prefill=2.7271s, decode=9.7424ms, peak=40.711GiB (new_simulation)
+[73 cases] dense_b17_s8192_o128: prefill=6.1694s, decode=18.7663ms, peak=93.306GiB (new_simulation)
+[74 cases] w1024_g6_b17_s8192_o128: prefill=4.8640s, decode=11.7837ms, peak=79.826GiB (new_simulation)
+[75 cases] w256_g6_b1_s8192_o128: prefill=0.2755s, decode=9.0470ms, peak=11.412GiB (new_simulation)
+[76 cases] w512_g6_b1_s8192_o128: prefill=0.2815s, decode=9.0615ms, peak=11.441GiB (new_simulation)
+[77 cases] dense_b18_s8192_o128: prefill=6.5326s, decode=19.3824ms, peak=98.369GiB (new_simulation)
+[78 cases] w2048_g6_b1_s8192_o128: prefill=0.3136s, decode=9.1488ms, peak=11.611GiB (new_simulation)
+[79 cases] w4096_g6_b1_s8192_o128: prefill=0.3451s, decode=9.2651ms, peak=11.837GiB (new_simulation)
+[80 cases] dense_b3_s32768_o128: prefill=8.6694s, decode=15.5728ms, peak=67.989GiB (new_simulation)
+[81 cases] w1024_g6_b18_s8192_o128: prefill=5.1504s, decode=11.9891ms, peak=84.096GiB (new_simulation)
+[82 cases] w1024_g6_b3_s32768_o128: prefill=4.0879s, decode=10.1535ms, peak=57.453GiB (new_simulation)
+[83 cases] w8192_g6_b1_s8192_o128: prefill=0.3698s, decode=9.4977ms, peak=12.290GiB (new_simulation)
+[84 cases] w65536_g6_b1_s8192_o128: prefill=0.3698s, decode=9.5013ms, peak=12.290GiB (new_simulation)
+[85 cases] w1024_g2_b1_s8192_o128: prefill=0.3248s, decode=9.2606ms, peak=11.826GiB (new_simulation)
+[86 cases] w1024_g4_b1_s8192_o128: prefill=0.3010s, decode=9.1331ms, peak=11.579GiB (new_simulation)
+[87 cases] w1024_g12_b1_s8192_o128: prefill=0.2851s, decode=9.0481ms, peak=11.415GiB (new_simulation)
+[88 cases] w1024_g35_b1_s8192_o128: prefill=0.2798s, decode=9.0198ms, peak=11.361GiB (new_simulation)
+[89 cases] w256_g6_b1_s32768_o128: prefill=1.2922s, decode=9.2876ms, peak=23.884GiB (new_simulation)
+[90 cases] w512_g6_b1_s32768_o128: prefill=1.3174s, decode=9.3022ms, peak=23.912GiB (new_simulation)
+[91 cases] w2048_g6_b1_s32768_o128: prefill=1.4643s, decode=9.3894ms, peak=24.082GiB (new_simulation)
+[92 cases] w4096_g6_b1_s32768_o128: prefill=1.6490s, decode=9.5057ms, peak=24.309GiB (new_simulation)
+[93 cases] w8192_g6_b1_s32768_o128: prefill=1.9801s, decode=9.7383ms, peak=24.762GiB (new_simulation)
+[94 cases] w65536_g6_b1_s32768_o128: prefill=2.8943s, decode=11.1377ms, peak=27.481GiB (new_simulation)
+[95 cases] w1024_g2_b1_s32768_o128: prefill=1.9991s, decode=10.0787ms, peak=25.422GiB (new_simulation)
+[96 cases] w1024_g4_b1_s32768_o128: prefill=1.5252s, decode=9.5181ms, peak=24.332GiB (new_simulation)
+[97 cases] w1024_g12_b1_s32768_o128: prefill=1.2092s, decode=9.1444ms, peak=23.606GiB (new_simulation)
+[98 cases] w1024_g35_b1_s32768_o128: prefill=1.1039s, decode=9.0198ms, peak=23.364GiB (new_simulation)
+[99 cases] dense_b5_s32768_o128: prefill=14.4425s, decode=20.0079ms, peak=108.496GiB (new_simulation)
+[100 cases] w1024_g6_b5_s32768_o128: prefill=6.8067s, decode=10.9757ms, peak=90.938GiB (new_simulation)
+CAPACITY dense_s8192_o128: B=14, next=15, limiter=prefill
+CAPACITY w1024_g6_s8192_o128: B=17, next=18, limiter=prefill
+[101 cases] dense_b7_s16384_o128: prefill=6.7558s, decode=16.7886ms, peak=78.116GiB (new_simulation)
+CAPACITY dense_s16384_o128: B=7, next=8, limiter=prefill
+CAPACITY dense_s32768_o128: B=3, next=4, limiter=prefill
+CAPACITY w1024_g6_s32768_o128: B=4, next=5, limiter=prefill
+[102 cases] dense_b28_s4096_o128: prefill=4.2416s, decode=17.5586ms, peak=78.116GiB (new_simulation)
+[103 cases] dense_b114_s1024_o128: prefill=3.6810s, decode=20.7735ms, peak=79.381GiB (new_simulation)
+[104 cases] w1024_g6_b114_s1024_o128: prefill=3.6810s, decode=20.3559ms, peak=79.381GiB (new_simulation)
+[105 cases] dense_b229_s512_o128: prefill=3.5883s, decode=28.7799ms, peak=79.698GiB (new_simulation)
+[106 cases] w1024_g6_b229_s512_o128: prefill=3.5883s, decode=28.7799ms, peak=79.698GiB (new_simulation)
+[107 cases] w1024_g6_b33_s4096_o128: prefill=4.5469s, decode=13.1849ms, peak=79.559GiB (new_simulation)
+[108 cases] w1024_g6_b9_s16384_o128: prefill=5.4835s, decode=11.1463ms, peak=83.076GiB (new_simulation)
+CAPACITY w1024_g6_s16384_o128: B=8, next=9, limiter=prefill
+[109 cases] dense_b29_s4096_o128: prefill=4.3943s, decode=17.8300ms, peak=80.647GiB (new_simulation)
+CAPACITY dense_s4096_o128: B=28, next=29, limiter=prefill
+CAPACITY dense_s131072_o128: B=0, next=1, limiter=prefill
+[110 cases] w1024_g6_b115_s1024_o128: prefill=3.7155s, decode=20.3060ms, peak=80.014GiB (new_simulation)
+CAPACITY w1024_g6_s1024_o128: B=114, next=115, limiter=prefill
+[111 cases] dense_b2_s65536_o128: prefill=19.2151s, decode=17.7188ms, peak=88.242GiB (new_simulation)
+CAPACITY dense_s65536_o128: B=1, next=2, limiter=prefill
+[112 cases] dense_b115_s1024_o128: prefill=3.7155s, decode=20.7273ms, peak=80.014GiB (new_simulation)
+CAPACITY dense_s1024_o128: B=114, next=115, limiter=prefill
+[113 cases] w1024_g6_b230_s512_o128: prefill=3.6079s, decode=28.8510ms, peak=80.014GiB (new_simulation)
+CAPACITY w1024_g6_s512_o128: B=229, next=230, limiter=prefill
+[114 cases] dense_b230_s512_o128: prefill=3.6079s, decode=28.8510ms, peak=80.014GiB (new_simulation)
+CAPACITY dense_s512_o128: B=229, next=230, limiter=prefill
+[115 cases] w1024_g6_b34_s4096_o128: prefill=4.6838s, decode=13.3535ms, peak=81.751GiB (new_simulation)
+CAPACITY w1024_g6_s4096_o128: B=33, next=34, limiter=prefill
+[116 cases] w1024_g6_b2_s65536_o128: prefill=6.5746s, decode=10.3841ms, peak=73.969GiB (new_simulation)
+[117 cases] w2048_g6_b16_s8192_o128: prefill=4.9062s, decode=12.5786ms, peak=77.367GiB (new_simulation)
+[118 cases] w8192_g6_b14_s8192_o128: prefill=5.0797s, decode=17.0062ms, peak=78.116GiB (new_simulation)
+[119 cases] w256_g6_b17_s8192_o128: prefill=4.5665s, decode=11.0422ms, peak=78.381GiB (new_simulation)
+[120 cases] w512_g6_b17_s8192_o128: prefill=4.6690s, decode=11.2894ms, peak=78.863GiB (new_simulation)
+[121 cases] w4096_g6_b15_s8192_o128: prefill=5.0739s, decode=14.0609ms, peak=76.382GiB (new_simulation)
+[122 cases] w65536_g6_b14_s8192_o128: prefill=5.0797s, decode=17.0575ms, peak=78.116GiB (new_simulation)
+[123 cases] w1024_g6_b3_s65536_o128: prefill=9.8605s, decode=11.1161ms, peak=107.340GiB (new_simulation)
+CAPACITY w1024_g6_s65536_o128: B=2, next=3, limiter=prefill
+[124 cases] w1024_g6_b2_s131072_o128: prefill=17.6541s, decode=11.6675ms, peak=140.485GiB (new_simulation)
+CAPACITY w1024_g6_s131072_o128: B=1, next=2, limiter=prefill
+[125 cases] w8192_g6_b15_s8192_o128: prefill=5.4449s, decode=17.5501ms, peak=83.179GiB (new_simulation)
+CAPACITY w8192_g6_s8192_o128: B=14, next=15, limiter=prefill
+[126 cases] w65536_g6_b15_s8192_o128: prefill=5.4449s, decode=17.6051ms, peak=83.179GiB (new_simulation)
+CAPACITY w65536_g6_s8192_o128: B=14, next=15, limiter=prefill
+[127 cases] w2048_g6_b17_s8192_o128: prefill=5.2132s, decode=12.7723ms, peak=81.751GiB (new_simulation)
+CAPACITY w2048_g6_s8192_o128: B=16, next=17, limiter=prefill
+[128 cases] w4096_g6_b16_s8192_o128: prefill=5.4104s, decode=14.4395ms, peak=80.992GiB (new_simulation)
+CAPACITY w4096_g6_s8192_o128: B=15, next=16, limiter=prefill
+[129 cases] w256_g6_b18_s8192_o128: prefill=4.8354s, decode=11.2040ms, peak=82.567GiB (new_simulation)
+CAPACITY w256_g6_s8192_o128: B=17, next=18, limiter=prefill
+[130 cases] w512_g6_b18_s8192_o128: prefill=4.9440s, decode=11.4657ms, peak=83.076GiB (new_simulation)
+CAPACITY w512_g6_s8192_o128: B=17, next=18, limiter=prefill
+[131 cases] w1024_g2_b15_s8192_o128: prefill=4.7697s, decode=13.9934ms, peak=76.206GiB (new_simulation)
+[132 cases] w1024_g4_b16_s8192_o128: prefill=4.7047s, decode=12.3279ms, peak=76.867GiB (new_simulation)
+[133 cases] w1024_g12_b17_s8192_o128: prefill=4.7290s, decode=11.0613ms, peak=78.431GiB (new_simulation)
+[134 cases] w256_g6_b4_s32768_o128: prefill=5.1444s, decode=10.3902ms, peak=73.856GiB (new_simulation)
+[135 cases] w512_g6_b4_s32768_o128: prefill=5.2451s, decode=10.4483ms, peak=73.969GiB (new_simulation)
+[136 cases] w1024_g35_b17_s8192_o128: prefill=4.6389s, decode=10.5798ms, peak=77.501GiB (new_simulation)
+[137 cases] w2048_g6_b4_s32768_o128: prefill=5.8327s, decode=10.7973ms, peak=74.649GiB (new_simulation)
+[138 cases] w4096_g6_b4_s32768_o128: prefill=6.5715s, decode=11.2625ms, peak=75.555GiB (new_simulation)
+[139 cases] w1024_g2_b16_s8192_o128: prefill=5.0859s, decode=14.3675ms, peak=80.805GiB (new_simulation)
+CAPACITY w1024_g2_s8192_o128: B=15, next=16, limiter=prefill
+[140 cases] w1024_g4_b17_s8192_o128: prefill=4.9990s, decode=12.5060ms, peak=81.220GiB (new_simulation)
+CAPACITY w1024_g4_s8192_o128: B=16, next=17, limiter=prefill
+[141 cases] w1024_g12_b18_s8192_o128: prefill=5.0075s, decode=11.2243ms, peak=82.619GiB (new_simulation)
+CAPACITY w1024_g12_s8192_o128: B=17, next=18, limiter=prefill
+[142 cases] w1024_g35_b18_s8192_o128: prefill=4.9121s, decode=10.7144ms, peak=81.635GiB (new_simulation)
+CAPACITY w1024_g35_s8192_o128: B=17, next=18, limiter=prefill
+[143 cases] w256_g6_b5_s32768_o128: prefill=6.4320s, decode=10.7576ms, peak=90.513GiB (new_simulation)
+CAPACITY w256_g6_s32768_o128: B=4, next=5, limiter=prefill
+[144 cases] w512_g6_b5_s32768_o128: prefill=6.5579s, decode=10.8303ms, peak=90.655GiB (new_simulation)
+CAPACITY w512_g6_s32768_o128: B=4, next=5, limiter=prefill
+[145 cases] w2048_g6_b5_s32768_o128: prefill=7.2923s, decode=11.2665ms, peak=91.504GiB (new_simulation)
+CAPACITY w2048_g6_s32768_o128: B=4, next=5, limiter=prefill
+[146 cases] w4096_g6_b5_s32768_o128: prefill=8.2158s, decode=11.8480ms, peak=92.637GiB (new_simulation)
+CAPACITY w4096_g6_s32768_o128: B=4, next=5, limiter=prefill
+[147 cases] w8192_g6_b4_s32768_o128: prefill=7.8958s, decode=12.1930ms, peak=77.367GiB (new_simulation)
+[148 cases] w65536_g6_b3_s32768_o128: prefill=8.6694s, decode=15.5728ms, peak=67.989GiB (new_simulation)
+[149 cases] w1024_g2_b3_s32768_o128: prefill=5.9837s, decode=12.3960ms, peak=61.813GiB (new_simulation)
+[150 cases] w1024_g4_b4_s32768_o128: prefill=6.0761s, decode=11.3121ms, peak=75.649GiB (new_simulation)
+[151 cases] w1024_g12_b4_s32768_o128: prefill=4.8123s, decode=9.8172ms, peak=72.742GiB (new_simulation)
+[152 cases] w1024_g35_b4_s32768_o128: prefill=4.3910s, decode=9.3188ms, peak=71.774GiB (new_simulation)
+[153 cases] w65536_g6_b4_s32768_o128: prefill=11.5528s, decode=17.7904ms, peak=88.242GiB (new_simulation)
+CAPACITY w65536_g6_s32768_o128: B=3, next=4, limiter=prefill
+[154 cases] w8192_g6_b5_s32768_o128: prefill=9.8712s, decode=13.0111ms, peak=94.903GiB (new_simulation)
+CAPACITY w8192_g6_s32768_o128: B=4, next=5, limiter=prefill
+[155 cases] w1024_g2_b4_s32768_o128: prefill=7.9719s, decode=13.5546ms, peak=80.008GiB (new_simulation)
+CAPACITY w1024_g2_s32768_o128: B=3, next=4, limiter=prefill
+[156 cases] w1024_g4_b5_s32768_o128: prefill=7.5966s, decode=11.9101ms, peak=92.754GiB (new_simulation)
+CAPACITY w1024_g4_s32768_o128: B=4, next=5, limiter=prefill
+[157 cases] w1024_g12_b5_s32768_o128: prefill=6.0168s, decode=10.0413ms, peak=89.121GiB (new_simulation)
+CAPACITY w1024_g12_s32768_o128: B=4, next=5, limiter=prefill
+[158 cases] w1024_g35_b5_s32768_o128: prefill=5.4902s, decode=9.4184ms, peak=87.910GiB (new_simulation)
+CAPACITY w1024_g35_s32768_o128: B=4, next=5, limiter=prefill
+Saved eleven main-directory and five appendix PNG/SVG pairs to E:\26fall\201C-AI on Chip\201C_Proj\tmp\swa_submission_fresh_clone\artifacts\reproduction\fresh-clone-check\presentation_studies\figures
+{
+  "unique_simulated_or_verified_cases": 158,
+  "capacity_profiles": 36,
+  "new_simulations": 158,
+  "verified_legacy_cases": 0,
+  "input_and_exact_yaml_checks": true,
+  "exact_peak_capacity_flags": true,
+  "all_capacity_boundaries_verified": true,
+  "short_and_full_window_controls": true,
+  "infeasible_pair_speedups_are_null": true,
+  "fresh_legacy_audits": []
+}
+Completed: E:\26fall\201C-AI on Chip\201C_Proj\tmp\swa_submission_fresh_clone\artifacts\reproduction\fresh-clone-check\presentation_studies
