@@ -39,7 +39,7 @@
     "validate_published_kv.py": "2b8c32091af983f20e62b93b2e379d039ac62694fa790f0c71a59d66f1b48360"
   },
   "requirements_sha256": "d2cb5f8d0154a364b6e3ba59331ce3e54a88d23038b7a612d0dbbc90050f41a2",
-  "note": "The temporary local snapshot is not the student's remote course fork. Push and test that fork before submission.",
+  "note": "This record documents a local-clone verification using a temporary Git snapshot; the remote course fork was not tested in this run.",
   "pytest": {
     "passed": 180,
     "skipped": 2,

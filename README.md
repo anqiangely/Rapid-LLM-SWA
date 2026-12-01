@@ -1,6 +1,6 @@
 # ECE201C Project 2: Sliding-Window Attention in RAPID-LLM
 
-This project models SWA in RAPID-LLM and predicts prefill/decode latency, peak memory and maximum fitting batch on an A100. All results are analytical predictions, not GPU measurements.
+This project extends RAPID-LLM with sliding-window attention (SWA) for Gemma 3 4B. It evaluates prefill and decode latency, peak memory and maximum fitting batch on a single A100 using analytical modeling.
 
 ## Inputs and dependencies
 
@@ -10,12 +10,12 @@ Included inputs:
 
 - **Model:** `configs/model-config/course_project/gemma_3_4b_inf.yaml`
 - **Hardware:** `configs/hardware-config/course_project/a100_80GB_1gpu.yaml`
-- **Required evaluation:** BF16, batch 16, prompt 8192, output 128/256; SWA window 1024, with 29 local and 5 global layers. Dense uses the same model with all-global attention.
+- **Baseline comparison:** BF16, batch 16, prompt 8192, output 128/256; SWA window 1024, with 29 local and 5 global layers. Dense uses the same model with all-global attention.
 - **Case studies:** vary window size, local/global ratio, batch size and context length, with output length 128. Exact sweep values are recorded in the generated `presentation_studies/data/plan.json`.
 
 ## Setup and full reproduction
 
-Run these commands from a fresh clone of your fork, at the repository root.
+Run these commands from the root of a fresh clone of the `course` branch.
 
 **Windows PowerShell** (`python --version` should report 3.13):
 
@@ -36,17 +36,17 @@ PYTHONUTF8=1 .venv/bin/python -m pytest -q -rs
 .venv/bin/python reproduce.py --workers 8
 ```
 
-`reproduce.py` runs all case studies and regenerates their plots, tables and metrics. Allow approximately 20-60 minutes; use `--workers 4` on a smaller machine.
+`reproduce.py` runs all case studies and regenerates their plots, tables and metrics. A full run takes approximately 20-60 minutes depending on the CPU. `--workers 4` reduces concurrent study workers.
 
 The script prints its output directory: **`artifacts/reproduction/<timestamp>/`**. In the table below, **R** means that directory. Success ends with `Reproduction complete` and writes `R/verification.json`. Stage logs are saved in R.
 
 ## Presentation results and outputs
 
-Fresh outputs are listed below. Committed reference results are under `results/final/`: `required/`, `capacity/`, `memory_breakdown/`, `studies/`, `mistral_validation/`, `attention_validation/`, `operators/` and `sampling/`. Fresh runs leave these reference files unchanged.
+Generated outputs are listed below. Reference results are stored under `results/final/`: `required/`, `capacity/`, `memory_breakdown/`, `studies/`, `mistral_validation/`, `attention_validation/`, `operators/` and `sampling/`. Each run writes to its own output directory.
 
 | Presentation result | Generated output relative to R |
 |---|---|
-| Required prefill/decode latency, TTFT, throughput and peak memory | `swa_evaluation/summary.csv` and `summary.json` |
+| Baseline comparison: prefill/decode latency, TTFT, throughput and peak memory | `swa_evaluation/summary.csv` and `summary.json` |
 | Maximum batch and adjacent failing batch | `max_batch_search/summary.csv` and `summary.json` |
 | Memory breakdown | `presentation_prep/memory_breakdown.json`, `.png`, `.svg` |
 | Window-size latency and capacity | `presentation_studies/figures/parameters/01_window_latency.*`, `02_window_capacity.*` |
@@ -67,5 +67,3 @@ Fresh outputs are listed below. Committed reference results are under `results/f
 - Mean decode latency: `1000 * decode_seconds / output_tokens` in ms/token per request. Decode throughput: `batch * output_tokens / decode_seconds`. Full-inference throughput also includes prefill time in the denominator.
 - Batch-16 Dense exceeds the modeled 80 GiB capacity; its latency is an infeasible reference. Capacity predictions include the simulator's full-prompt logits buffer and depend on that allocation assumption.
 - A fresh local Git clone with an isolated Python 3.13.9 environment passed **180 tests, with 2 optional AstraSim skips**, and reproduced **158 configurations and 36 capacity profiles**. Records are in [results/final/verification](results/final/verification/).
-
-Course requirements are in [PROJECTS.md](PROJECTS.md). Before submitting, push to your own course fork, repeat the commands from a fresh clone of that remote fork, and confirm course-staff access.

@@ -93,14 +93,14 @@ def main():
         {"title": "Gemma 3 Technical Report", "url": "https://arxiv.org/html/2503.19786v1",
          "locations": ["Section 2", "Section 5.2", "Figures 5 and 6"],
          "use": "5 local:1 global and 1024-token window; qualitative KV-memory scaling reference",
-         "limitation": "Figures 5/6 use a text-only 2B ablation, not our 4B A100 workload; do not claim a matched latency measurement."},
+         "limitation": "Figures 5 and 6 report a text-only 2B ablation under a different configuration from the 4B A100 study."},
         {"title": "Mistral 7B", "url": PAPER, "locations": ["Table 1", "Section 2"],
          "use": "8x KV-cache reduction at 32K context and 4K window",
          "limitation": "A different model with all-local attention; this ratio check validates cache sizing, not absolute inference time."},
         {"title": "Mistral 7B official release", "url": RELEASE,
          "locations": ["Flash and Furious: Attention drift"],
          "use": "2x KV-cache reduction at 8K context; reported 2x speed improvement at 16K context/4K window",
-         "limitation": "The speed claim lacks the complete hardware/batch/measurement protocol needed to compare with our end-to-end latency."},
+         "limitation": "The published speed result does not specify the complete hardware, batch size and measurement protocol needed for a matched comparison with the modeled end-to-end latency."},
     ]
     (archive / "sources.json").write_text(json.dumps(sources, indent=2), encoding="utf-8")
 
