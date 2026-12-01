@@ -68,4 +68,4 @@ Fresh outputs are listed below. Committed reference results are under `results/f
 - Batch-16 Dense exceeds the modeled 80 GiB capacity; its latency is an infeasible reference. Capacity predictions include the simulator's full-prompt logits buffer and depend on that allocation assumption.
 - A fresh local Git clone with an isolated Python 3.13.9 environment passed **180 tests, with 2 optional AstraSim skips**, and reproduced **158 configurations and 36 capacity profiles**. Records are in [results/final/verification](results/final/verification/).
 
-Framework details are in [FRAMEWORK_README.md](FRAMEWORK_README.md); course requirements are in [PROJECTS.md](PROJECTS.md). Before submitting, push to your own course fork, repeat the commands from a fresh clone of that remote fork, and confirm course-staff access.
+Course requirements are in [PROJECTS.md](PROJECTS.md). Before submitting, push to your own course fork, repeat the commands from a fresh clone of that remote fork, and confirm course-staff access.
